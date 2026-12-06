@@ -122,8 +122,17 @@ img { max-width: 100%; display: block; }
 /* Second grid layer covering hero + About. It starts at the same top as the hero grid, so the
    lines match exactly. It is invisible over the hero, fades in across the hero/About boundary
    (keeping the soft transition) and reaches the hero's full intensity inside About.
-   --hero-h is the hero's height, set in script.js. */
-.grid-zone { position: relative; }
+   --hero-h is the hero's height, set in script.js.
+   Between both sections there is a plain separator band (.zone-sep): the hero grid fades out
+   just before it and the About grid fades in just after it. */
+.grid-zone { position: relative; --sep-h: 140px; }
+.zone-sep {
+  position: relative;
+  z-index: 1;
+  height: var(--sep-h);
+  /* transparent on purpose: both grids are masked out here, so the band shows the exact
+     page background (an opaque fill would hide the subtle grain texture and look darker) */
+}
 .zone-grid {
   position: absolute;
   inset: 0;
@@ -135,8 +144,8 @@ img { max-width: 100%; display: block; }
   opacity: .55;
   --m: linear-gradient(to bottom,
         transparent 0,
-        transparent calc(var(--hero-h, 100vh) - 18vh),
-        #000 calc(var(--hero-h, 100vh) + 22vh),
+        transparent calc(var(--hero-h, 100vh) + var(--sep-h)),
+        #000 calc(var(--hero-h, 100vh) + var(--sep-h) + 140px),
         #000 calc(100% - 140px),
         transparent 100%);
   mask-image: var(--m);
@@ -160,8 +169,15 @@ img { max-width: 100%; display: block; }
     linear-gradient(var(--line) 1px, transparent 1px),
     linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%);
+  /* radial glow (as before) × fade-out towards the separator band at the bottom */
+  mask-image:
+    radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%),
+    linear-gradient(to bottom, #000 calc(100% - 160px), transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%),
+    linear-gradient(to bottom, #000 calc(100% - 160px), transparent 100%);
+  -webkit-mask-composite: source-in;
   opacity: .55;
 }
 .hero__canvas {
@@ -270,14 +286,26 @@ img { max-width: 100%; display: block; }
 .section__index { color: var(--accent); font-size: 15px; }
 
 /* ================= ABOUT ================= */
+/* Text on the left, skill boxes stacked on the right (Engines → Design → Code, top to bottom) */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+  column-gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.about > .section__head { grid-column: 1 / -1; }
 .about__body { max-width: 760px; color: var(--muted); }
 .about__body p { margin: 0 0 20px; }
 .about__body .about__lead { font-size: clamp(20px, 2.2vw, 25px); line-height: 1.5; color: var(--text); }
 .about__skills {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: 1fr;
   gap: 12px;
-  margin: 56px 0 0;
+  margin: 0;
+}
+@media (max-width: 820px) {
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .about__skills { margin-top: 40px; }
 }
 .about__skills div { background: var(--bg-2); border: 1px solid var(--line); padding: 22px; }
 .about__skills dt { font-size: 12px; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
@@ -587,7 +615,7 @@ img { max-width: 100%; display: block; }
   transition-delay: calc(var(--i, 0) * var(--stagger-step));
 }
 .about__body.stagger > * { transform: translateY(14px); filter: blur(4px); }
-.about__skills.stagger > * { transform: translateX(-32px); }
+.about__skills.stagger > * { transform: translateY(-18px); }   /* drop in one after another, top → bottom */
 .stagger.is-visible > * { opacity: 1; transform: none; filter: none; }
 
 @media (prefers-reduced-motion: reduce) {
