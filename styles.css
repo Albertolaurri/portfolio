@@ -125,7 +125,7 @@ img { max-width: 100%; display: block; }
    --hero-h is the hero's height, set in script.js.
    Between both sections there is a plain separator band (.zone-sep): the hero grid fades out
    just before it and the About grid fades in just after it. */
-.grid-zone { position: relative; --sep-h: 140px; }
+.grid-zone { position: relative; --sep-h: 70px; }
 .zone-sep {
   position: relative;
   z-index: 1;
@@ -294,7 +294,9 @@ img { max-width: 100%; display: block; }
   align-items: start;
 }
 .about > .section__head { grid-column: 1 / -1; }
-.about__body { max-width: 760px; color: var(--muted); }
+/* min-width:0 + overflow-wrap keep any long word inside the text column,
+   so it can never run under the skill boxes on the right */
+.about__body { max-width: 760px; min-width: 0; color: var(--muted); overflow-wrap: anywhere; }
 .about__body p { margin: 0 0 20px; }
 .about__body .about__lead { font-size: clamp(20px, 2.2vw, 25px); line-height: 1.5; color: var(--text); }
 .about__skills {
