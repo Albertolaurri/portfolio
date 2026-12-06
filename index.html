@@ -155,15 +155,18 @@
 
   <!-- ============ NAV ============ -->
   <header class="nav">
-    <a href="#top" class="nav__logo">AL<span>_</span></a>
     <nav class="nav__links" aria-label="Main">
       <a href="#about">About</a>
-      <a href="#projects">Projects</a>
+      <a href="#games">Games</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="top">
+
+    <!-- Hero + About share one wrapper so the About grid lines up exactly with the hero grid -->
+    <div class="grid-zone">
+    <div class="zone-grid" aria-hidden="true"></div>
 
     <!-- ============ TITLE / HERO ============ -->
     <section class="hero">
@@ -178,7 +181,7 @@
           <li class="spec spec--code">Programming</li>
         </ul>
         <div class="hero__cta">
-          <a href="#projects" class="btn btn--primary">View projects</a>
+          <a href="#games" class="btn btn--primary">View games</a>
           <a href="#contact" class="btn btn--ghost">Contact</a>
         </div>
       </div>
@@ -214,11 +217,12 @@
         <div><dt class="mono">Code</dt><dd>C++ · C# · Python · Blueprints · HLSL</dd></div>
       </dl>
     </section>
+    </div><!-- /.grid-zone -->
 
-    <!-- ============ PROJECTS ============ -->
-    <section id="projects" class="section projects-intro">
+    <!-- ============ GAMES ============ -->
+    <section id="games" class="section projects-intro">
       <header class="section__head">
-        <h2>Projects</h2>
+        <h2>Games</h2>
       </header>
     </section>
 

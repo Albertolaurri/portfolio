@@ -494,14 +494,36 @@ staggerEls.forEach((el) => {
   [...el.children].forEach((child, i) => child.style.setProperty("--i", i));
 });
 
-const toReveal = revealEls.concat(staggerEls);
 if ("IntersectionObserver" in window) {
+  // one-shot reveal for the rest of the page
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
     });
   }, { threshold: 0.2 });
-  toReveal.forEach((el) => io.observe(el));
+  revealEls.forEach((el) => io.observe(el));
+
+  // About: replays every time — reset (instantly) once the block has fully left the screen
+  const replay = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const el = e.target;
+      if (e.intersectionRatio >= 0.2) {
+        el.classList.remove("is-reset");
+        el.classList.add("is-visible");
+      } else if (!e.isIntersecting) {
+        el.classList.add("is-reset");          // no transition while hidden
+        el.classList.remove("is-visible");
+      }
+    });
+  }, { threshold: [0, 0.2] });
+  staggerEls.forEach((el) => replay.observe(el));
 } else {
-  toReveal.forEach((el) => el.classList.add("is-visible"));
+  revealEls.concat(staggerEls).forEach((el) => el.classList.add("is-visible"));
 }
+
+// Keep the About grid aligned with the end of the hero
+const hero = document.querySelector(".hero");
+const gridZone = document.querySelector(".grid-zone");
+const setHeroH = () => gridZone && gridZone.style.setProperty("--hero-h", `${hero.offsetHeight}px`);
+setHeroH();
+window.addEventListener("resize", setHeroH);

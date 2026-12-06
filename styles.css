@@ -99,7 +99,7 @@ img { max-width: 100%; display: block; }
   inset: 0 0 auto 0;
   z-index: 10;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   padding: 18px var(--gutter);
   background: rgba(10, 11, 14, .82);
@@ -108,15 +108,7 @@ img { max-width: 100%; display: block; }
 }
 .nav.is-scrolled { border-bottom-color: rgba(255,255,255,.08); }
 
-.nav__logo {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 22px;
-  text-decoration: none;
-}
-.nav__logo span { color: var(--accent); animation: blink 1.1s steps(1) infinite; }
-
-.nav__links { display: flex; gap: clamp(14px, 3vw, 32px); }
+.nav__links { display: flex; gap: clamp(20px, 5vw, 56px); }
 .nav__links a {
   font-family: var(--font-mono);
   font-size: 14px;
@@ -126,7 +118,31 @@ img { max-width: 100%; display: block; }
 }
 .nav__links a:hover { color: var(--text); }
 
-@keyframes blink { 50% { opacity: 0; } }
+/* ================= GRID ZONE (hero + about) ================= */
+/* Second grid layer covering hero + About. It starts at the same top as the hero grid, so the
+   lines match exactly. It is invisible over the hero, fades in across the hero/About boundary
+   (keeping the soft transition) and reaches the hero's full intensity inside About.
+   --hero-h is the hero's height, set in script.js. */
+.grid-zone { position: relative; }
+.zone-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: .55;
+  --m: linear-gradient(to bottom,
+        transparent 0,
+        transparent calc(var(--hero-h, 100vh) - 18vh),
+        #000 calc(var(--hero-h, 100vh) + 22vh),
+        #000 calc(100% - 140px),
+        transparent 100%);
+  mask-image: var(--m);
+  -webkit-mask-image: var(--m);
+}
+.about { position: relative; }
 
 /* ================= HERO ================= */
 .hero {
@@ -561,7 +577,7 @@ img { max-width: 100%; display: block; }
    Both groups have 3 items with the same timing, so both take the same total time
    (--stagger-dur + 2 × --stagger-step = 1.6s). */
 :root { --stagger-dur: .9s; --stagger-step: .35s; }
-.preload .reveal, .preload .stagger > * { transition: none !important; }
+.preload .reveal, .preload .stagger > *, .stagger.is-reset > * { transition: none !important; }
 .stagger > * {
   opacity: 0;
   transition:
@@ -577,7 +593,7 @@ img { max-width: 100%; display: block; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, .stagger > * { opacity: 1; transform: none; filter: none; transition: none; }
-  .nav__logo span, .firefly { animation: none; }
+  .firefly { animation: none; }
 }
 
 /* ================= RESPONSIVE ================= */
