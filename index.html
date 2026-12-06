@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alberto Laurrieta Diez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ THEMED BACKGROUNDS (fixed, blended on scroll) ============
+       Each theme is split into stacked .plx layers. A layer only moves with a GPU
+       transform (data-depth = parallax strength), so its blurred SVG is drawn once
+       and never repainted while scrolling. -->
+  <svg class="bg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- jungle -->
+      <linearGradient id="jg-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0d2219" />
+        <stop offset=".45" stop-color="#0a1a13" />
+        <stop offset="1" stop-color="#030705" />
+      </linearGradient>
+      <radialGradient id="jg-glow" cx=".55" cy=".05" r=".7">
+        <stop offset="0" stop-color="#6f9c7c" stop-opacity=".45" />
+        <stop offset="1" stop-color="#6f9c7c" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="jg-ray" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d8f0c8" stop-opacity=".35" />
+        <stop offset="1" stop-color="#d8f0c8" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="jg-fog" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7fa592" stop-opacity="0" />
+        <stop offset=".55" stop-color="#7fa592" stop-opacity=".16" />
+        <stop offset="1" stop-color="#7fa592" stop-opacity="0" />
+      </linearGradient>
+      <radialGradient id="jg-vignette" cx=".5" cy=".5" r=".75">
+        <stop offset=".55" stop-color="#000" stop-opacity="0" />
+        <stop offset="1" stop-color="#000" stop-opacity=".75" />
+      </radialGradient>
+      <filter id="jg-blur-far"><feGaussianBlur stdDeviation="6" /></filter>
+      <filter id="jg-blur-mid"><feGaussianBlur stdDeviation="1.6" /></filter>
+      <filter id="jg-blur-ray"><feGaussianBlur stdDeviation="14" /></filter>
+      <!-- desert -->
+      <linearGradient id="ds-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1a0f2e" />
+        <stop offset=".4" stop-color="#4c1f48" />
+        <stop offset=".66" stop-color="#b0703a" />
+        <stop offset=".82" stop-color="#f2c25a" />
+      </linearGradient>
+      <linearGradient id="ds-sun" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff1bf" />
+        <stop offset="1" stop-color="#ffd45c" />
+      </linearGradient>
+      <radialGradient id="ds-halo" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#ffe08a" stop-opacity=".55" />
+        <stop offset="1" stop-color="#ffe08a" stop-opacity="0" />
+      </radialGradient>
+      <clipPath id="ds-sun-clip">
+        <rect x="0" y="0" width="1600" height="560" />
+        <rect x="0" y="575" width="1600" height="22" />
+        <rect x="0" y="612" width="1600" height="16" />
+        <rect x="0" y="642" width="1600" height="10" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <div class="bg-stage" aria-hidden="true">
+
+    <!-- Dark semi-realistic jungle (foliage is generated in script.js) -->
+    <div class="bg-layer bg-layer--jungle" data-bg="jungle">
+      <div class="plx" data-depth="0">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+          <rect width="1600" height="1000" fill="url(#jg-sky)" />
+          <rect width="1600" height="1000" fill="url(#jg-glow)" />
+          <g id="jg-rays" filter="url(#jg-blur-ray)" opacity=".8"></g>
+        </svg>
+      </div>
+      <div class="plx" data-depth="0.25">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+          <g id="jg-far" filter="url(#jg-blur-far)"></g>
+          <rect y="300" width="1600" height="500" fill="url(#jg-fog)" />
+        </svg>
+      </div>
+      <div class="plx" data-depth="0.55">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+          <g id="jg-mid" filter="url(#jg-blur-mid)"></g>
+          <rect y="520" width="1600" height="480" fill="url(#jg-fog)" />
+        </svg>
+      </div>
+      <div class="plx plx--flies" data-depth="0.7" id="jg-flies"></div>
+      <div class="plx" data-depth="1">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+          <g id="jg-front"></g>
+        </svg>
+      </div>
+      <div class="plx" data-depth="0">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="none">
+          <rect width="1600" height="1000" fill="url(#jg-vignette)" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Stylised dusk desert -->
+    <div class="bg-layer bg-layer--desert" data-bg="desert">
+      <div class="plx" data-depth="0">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+          <rect width="1600" height="1000" fill="url(#ds-sky)" />
+          <g fill="#ffe9c9" opacity=".7">
+            <circle cx="120" cy="80" r="1.6" /><circle cx="340" cy="150" r="1.2" /><circle cx="520" cy="60" r="1.8" />
+            <circle cx="760" cy="120" r="1.1" /><circle cx="980" cy="50" r="1.5" /><circle cx="1210" cy="140" r="1.3" />
+            <circle cx="1420" cy="70" r="1.7" /><circle cx="1530" cy="200" r="1.1" /><circle cx="230" cy="240" r="1" />
+            <circle cx="660" cy="230" r="1" /><circle cx="1330" cy="260" r="1" />
+          </g>
+        </svg>
+      </div>
+      <div class="plx" data-depth="0.15">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+          <circle cx="1080" cy="560" r="330" fill="url(#ds-halo)" />
+          <circle cx="1080" cy="560" r="150" fill="url(#ds-sun)" clip-path="url(#ds-sun-clip)" />
+        </svg>
+      </div>
+      <div class="plx" data-depth="0.3">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+          <path fill="#6e2a4a" d="M0 690 L90 690 L120 610 L300 610 L330 690 L560 690 L585 645 L700 645 L725 690 L1240 690 L1270 600 L1380 600 L1395 560 L1470 560 L1490 600 L1520 690 L1600 690 V1000 H0 Z" />
+        </svg>
+      </div>
+      <div class="plx" data-depth="0.5">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+          <path fill="#a23f45" d="M0 720 C 280 650 520 760 820 700 S 1320 640 1600 720 V1000 H0 Z" />
+          <path fill="none" stroke="#e9b44c" stroke-width="3" opacity=".7" d="M300 676 C 420 690 560 735 820 700" />
+        </svg>
+      </div>
+      <div class="plx" data-depth="0.75">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+          <path fill="#7c2c41" d="M0 810 C 240 760 520 850 830 790 S 1360 750 1600 820 V1000 H0 Z" />
+          <path fill="none" stroke="#c99a3e" stroke-width="3" opacity=".7" d="M980 774 C 1120 752 1260 750 1400 778" />
+        </svg>
+      </div>
+      <div class="plx" data-depth="1">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+          <path fill="#521c38" d="M0 900 C 320 840 620 920 920 875 S 1420 850 1600 905 V1000 H0 Z" />
+          <!-- saguaro cactus -->
+          <path fill="#2b0f27" d="M262 880 V700 a18 18 0 0 1 36 0 V780 h22 V740 a12 12 0 0 1 24 0 V790 a14 14 0 0 1 -14 14 H298 V872 Z M262 800 H244 a14 14 0 0 1 -14 -14 V720 a12 12 0 0 1 24 0 V776 h8 Z" />
+          <path fill="#2b0f27" d="M1390 872 V800 a11 11 0 0 1 22 0 V872 Z M1390 830 h-10 a9 9 0 0 1 -9 -9 v-22 a7 7 0 0 1 14 0 v16 h5 Z" />
+          <path fill="#2e1029" d="M0 965 C 400 925 820 985 1600 945 V1000 H0 Z" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="bg-grain"></div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#top" class="nav__logo">AL<span>_</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ TITLE / HERO ============ -->
+    <section class="hero">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <!-- Grayscale ship vs asteroids animation (drawn in script.js) -->
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <h1 class="hero__name">Alberto<br />Laurrieta Diez</h1>
+        <ul class="hero__specs" aria-label="Specialties">
+          <li class="spec spec--anim">Technical Animation Assistant</li>
+          <li class="spec spec--plain">Design</li>
+          <li class="spec spec--code">Programming</li>
+        </ul>
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary">View projects</a>
+          <a href="#contact" class="btn btn--ghost">Contact</a>
+        </div>
+      </div>
+      <div class="hero__readout mono" aria-hidden="true">
+        <span>FPS 60.0</span>
+        <span>BLEND 0.42</span>
+        <span>IK ON</span>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section about">
+      <header class="section__head">
+        <h2>About me</h2>
+      </header>
+      <div class="about__body">
+        <p class="about__lead">
+          JODEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEER.
+        </p>
+        <p>
+          Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium,
+          totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta
+          sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.
+        </p>
+        <p>
+          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+          Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </p>
+      </div>
+      <dl class="about__skills">
+        <div><dt class="mono">Engines</dt><dd>Unreal Engine · Unity</dd></div>
+        <div><dt class="mono">Design</dt><dd>Systems · Tools · Gameplay · Prototyping</dd></div>
+        <div><dt class="mono">Code</dt><dd>C++ · C# · Python · Blueprints · HLSL</dd></div>
+      </dl>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section projects-intro">
+      <header class="section__head">
+        <h2>Projects</h2>
+      </header>
+    </section>
+
+    <!--
+      Each project section blends the page background to its theme while it is on screen.
+      data-theme must match a .bg-layer[data-bg="..."] above ("jungle" or "desert").
+      data-yt is the YouTube video ID of the trailer.
+    -->
+    <section class="project" id="turok-origins" data-theme="jungle">
+      <div class="project__inner">
+        <header class="project__head">
+          <h3 class="project__title">Turok Origins</h3>
+        </header>
+
+        <div class="video" data-yt="RUeLr8dXufM" data-title="Turok Origins — Trailer">
+          <button class="video__poster" type="button" aria-label="Play Turok Origins trailer">
+            <img src="https://i.ytimg.com/vi/RUeLr8dXufM/maxresdefault.jpg" alt="" loading="lazy" />
+            <span class="video__play" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="project__footer">
+          <div class="project__roles">
+            <p class="roles__label mono">My role</p>
+            <ul class="roles">
+              <li class="role">Technical Animation Assistant</li>
+            </ul>
+          </div>
+
+          <div class="more">
+            <button class="more__toggle" type="button" aria-expanded="false" aria-controls="more-turok">
+              <span>More info</span><span class="more__icon" aria-hidden="true"></span>
+            </button>
+            <div class="more__panel" id="more-turok">
+              <div class="more__content">
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis
+                  dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla.
+                </p>
+                <p>
+                  Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium,
+                  totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="project" id="the-lizartian" data-theme="desert">
+      <div class="project__inner">
+        <header class="project__head">
+          <h3 class="project__title">The Lizartian</h3>
+        </header>
+
+        <div class="video" data-yt="XQLx8eErkLE" data-title="The Lizartian — Trailer">
+          <button class="video__poster" type="button" aria-label="Play The Lizartian trailer">
+            <img src="https://i.ytimg.com/vi/XQLx8eErkLE/maxresdefault.jpg" alt="" loading="lazy" />
+            <span class="video__play" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="project__footer">
+          <div class="project__roles">
+            <p class="roles__label mono">My roles</p>
+            <ul class="roles">
+              <li class="role">Design</li>
+              <li class="role">Programming</li>
+            </ul>
+          </div>
+
+          <div class="more">
+            <button class="more__toggle" type="button" aria-expanded="false" aria-controls="more-lizartian">
+              <span>More info</span><span class="more__icon" aria-hidden="true"></span>
+            </button>
+            <div class="more__panel" id="more-lizartian">
+              <div class="more__content">
+                <p>
+                  The Lizartian is a 2D top-down action game, developed as a university final project, where the player
+                  takes the role of a lizard-riding cowboy whose mission is to deliver their cargo between the towns of the
+                  desert while fighting and defeating bandits along the way.
+                </p>
+                <p>
+                  The gameplay loop is very combat oriented, with enemies spawning all around the map and being the main way
+                  for the player to obtain progression resources. However, it's not the only one: in the desert there are
+                  multiple towns where the player can not only use the obtained resources to upgrade their defenses, but also
+                  talk with NPCs to obtain missions and discover new spots around the map with special rewards.
+                </p>
+                <p>
+                  My involvement in the project was mainly as a combat designer and programmer, although, being a small team,
+                  everyone took part in every aspect of the game. The tasks below are the ones mainly assigned to me:
+                </p>
+
+                <h4>Combat system design</h4>
+                <p>
+                  The whole game is designed in a systemic way so that all aspects of the combat interact with each other.
+                  During combat the player must take care of both their own health and the health of their Lizard (the vehicle),
+                  which can be damaged by ships that shoot it from afar or by those that anchor themselves to it (dealing damage
+                  over time). These ships can be destroyed before they reach the giant Lizard with the help of the Lizard's weapon
+                  system and its abilities. Once a ship anchors itself and lets the enemies it carries onto the Lizard, the player
+                  must fight through them and destroy the giant crossbows the ships use to attach themselves to the vehicle.
+                  The core gameplay loop looks like this:
+                </p>
+                <ol>
+                  <li>Wave starts.</li>
+                  <li>Use the Lizard's weapons and abilities to destroy any approaching ships.</li>
+                  <li>Once a ship anchors itself, fight through the enemies that come aboard and wreck the ship.</li>
+                  <li>Unanchor the ship so the Lizard doesn't take more damage than necessary.</li>
+                  <li>Heal the player or the Lizard if necessary.</li>
+                  <li>Start the next combat wave.</li>
+                </ol>
+
+                <h4>Lizard weapon system programming</h4>
+                <p>
+                  The Lizard's weapons are designed to destroy the ships before they can anchor or damage it from afar. To make
+                  the system as flexible and scalable as possible, we split what makes each weapon unique into separate variables
+                  and mini-systems:
+                </p>
+                <ul>
+                  <li><strong>Bullet type:</strong> each ammo has its own class, enabling distinct effects when colliding with the ships.</li>
+                  <li><strong>Shooting style:</strong> classic Auto | Semi-Auto splits.</li>
+                  <li><strong>Overheat:</strong> after shooting for a certain amount of time the weapon overheats (shown by an overheat bar).
+                    This hard-caps how much each weapon can be used and helps balance them. We chose it over a traditional ammo
+                    system so the combat felt a bit more arcade.</li>
+                </ul>
+                <p>
+                  All of these weapon properties are exposed in the editor so the team member configuring them could iterate on
+                  each weapon as fast as possible while getting a feel for its gameplay in combat.
+                </p>
+
+                <h4>Lizard ability system</h4>
+                <p>
+                  As part of the Lizard's defense mechanisms, the lizard companion can help against the attacking ships. Abilities
+                  are spread across three distinct spots on the Lizard: the head, the centre of the body and the tail. Each part has
+                  one configurable slot in the Lizard customisation screen (explained below).
+                </p>
+                <p>
+                  Each ability is designed for a specific slot, so they can't be switched between slots. We capped it this way not
+                  only to keep the player's builds under control, but also to better integrate the abilities with the Lizard, tying
+                  them to the part of the body they are triggered from and making the game feel more immersive and understandable.
+                </p>
+                <p>
+                  The abilities are triggered by three levers spread across the Lizard's body. This forces the player to move
+                  around the Lizard, reinforcing the feeling of directly commanding the creature and working with it rather than
+                  just pressing an ability button.
+                </p>
+
+                <h4>Lizard customisation system</h4>
+                <p>
+                  The Lizard the player rides during combat can be configured to their needs in the different towns across the
+                  desert. The configurable parts are:
+                </p>
+                <ul>
+                  <li><strong>Lizard weapon:</strong> the player chooses one ranged weapon from their arsenal to help against the
+                    approaching bandits. New weapons are unlocked during the playthrough in the different towns.</li>
+                  <li><strong>Lizard abilities:</strong> one ability for each of the Lizard's three slots (head, body and tail).</li>
+                  <li><strong>Anchor walls:</strong> the Lizard has four specific spots where enemies can climb aboard. Each one can
+                    have a wall placed on it to better control the flow of enemies. Walls are destructible and, once broken, must be
+                    bought and replaced again.</li>
+                </ul>
+                <p>
+                  After configuring the Lizard and saving the changes, all of the information is stored in a data asset that is
+                  passed from the town instance back to the map instance and finally to the combat instance, where the Lizard is
+                  configured based on it.
+                </p>
+
+                <h4>Wave system for the encounters</h4>
+                <p>
+                  As with the weapon system, we wanted the wave system — the one that most tightly controls the pace of combat —
+                  to be very flexible and scalable. Each combat is configured using Unity's ScriptableObject system: a container
+                  that divides the encounter into an array of waves with cooldowns between them. Each wave is in turn a separate
+                  ScriptableObject where the ships and the enemies they carry are configured, making combat creation and
+                  iteration fast and approachable.
+                </p>
+
+                <h4>Enemy ship system programming</h4>
+                <p>
+                  When designing the enemy ships we wanted the greatest variety possible in the small amount of development time
+                  we had. As with the Lizard's weapons, we made the ships' parent class as configurable as possible in the areas
+                  that distinguish ships from each other:
+                </p>
+                <ul>
+                  <li><strong>Ship type:</strong> defines the general behaviour towards the player's vehicle. We implemented
+                    Fully Ranged (only shoots the Lizard, never anchors), Anchoring (deals no damage until it anchors) and
+                    Explosive (explodes on contact with the Lizard).</li>
+                  <li><strong>Anchor number:</strong> each ship can have any number of anchors in its prefab, referenced in its
+                    anchor list — a key point for enemy variety and difficulty.</li>
+                  <li><strong>Anchor type:</strong> anchors are a separate class, so the team can create new anchor types and use
+                    them on any existing ship, making enemy creation extremely iterative and quick.</li>
+                </ul>
+
+                <h4>Ship dodging system</h4>
+                <p>
+                  During development we ran into a pathfinding problem as ships approached their anchor locations: sometimes two
+                  ships would go through the same spot on the grid and get stuck, leaving the combat unbeatable. Lacking the
+                  experience to confidently modify the 2D pathfinding plugin we were using, we looked for a different approach.
+                </p>
+                <p>
+                  I was tasked with developing the fix: an extra collider lets ships detect each other, and when they do, they
+                  decide which one stays still and lets the other pass based on a priority variable, so certain enemies always go
+                  first. This made ship interactions more consistent and understandable for the player (when two ships with the
+                  same priority collide, the choice is random).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact">
+      <header class="section__head">
+        <h2>Contact</h2>
+      </header>
+      <p class="contact__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Let's talk?</p>
+      <ul class="contact__links">
+        <li><a href="mailto:you@email.com">you@email.com</a></li>
+        <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="#" target="_blank" rel="noopener">ArtStation</a></li>
+        <li><a href="#" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span id="year"></span> Alberto Laurrieta Diez</span>
+    <a href="#top">↑ Back to top</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
