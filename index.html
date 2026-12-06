@@ -263,13 +263,46 @@
             <div class="more__panel" id="more-turok">
               <div class="more__content">
                 <p>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis
-                  dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla.
+                  Turok Origins is a 3rd / 1st person action packed shooter game that is in development by the team of Saber
+                  Interactive in which I'm taking part as an Animation Technical Assistant. My involvement in the game is mainly
+                  focused in the animation systems of the game, however, I can't enter into too much detail as the game hasn't
+                  still been released and most of the information is under NDA.
                 </p>
-                <p>
-                  Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium,
-                  totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
-                </p>
+
+                <h4>Animation integration</h4>
+                <ul>
+                  <li>Make sure the animations are correctly exported from the 3D software so that they are ready to be integrated.
+                    If not, ask for the necessary changes to the animation team.</li>
+                  <li>Integrate the animations into the existing systems of the game, such as State machines for locomotions,
+                    Montages for attacks or Sequencers for cinematics.</li>
+                  <li>Test and tweak the final result communicating and interacting closely with the artist in order to preserve
+                    their artistic vision.</li>
+                </ul>
+
+                <h4>Animation system integration</h4>
+                <ul>
+                  <li>Implement new animation systems for gameplay features such as the Ranged weapons of the Player.</li>
+                  <li>Work closely with the programming and design teams to ensure the systems are working correctly and responding
+                    to gameplay needs.</li>
+                  <li>Make adjustments to existing systems such as the Player's bow shooting, in order to better encapsulating the
+                    team's artistic view.</li>
+                </ul>
+
+                <h4>Blueprint integrations</h4>
+                <ul>
+                  <li>Create blueprint implementations to add life in certain parts of the levels.</li>
+                  <li>Work closely with the programming team to ensure those integrations don't affect performance.</li>
+                </ul>
+
+                <h4>Sequencer configuration and additional integrations</h4>
+                <ul>
+                  <li>Create the sequencer assets including any necessary integrations for the cinematics to correctly function
+                    during gameplay.</li>
+                  <li>Make the necessary adjustments to the integrated animations in order for them to work in both gameplay
+                    sequences and cinematics.</li>
+                  <li>Work closely with the programming and design team in for any integrations that affect the gameplay after
+                    playing certain sequences.</li>
+                </ul>
               </div>
             </div>
           </div>
@@ -306,130 +339,147 @@
             <div class="more__panel" id="more-lizartian">
               <div class="more__content">
                 <p>
-                  The Lizartian is a 2D top-down action game, developed as a university final project, where the player
-                  takes the role of a lizard-riding cowboy whose mission is to deliver their cargo between the towns of the
-                  desert while fighting and defeating bandits along the way.
+                  The Lizartian is a 2D Top-down action game, developed as an university final project where the player takes
+                  the role of a Lizard riding cowboy whose mission is to deliver its cargo between the towns of the desert while
+                  fighting and defeating bandits along its way.
                 </p>
                 <p>
-                  The gameplay loop is very combat oriented, with enemies spawning all around the map and being the main way
-                  for the player to obtain progression resources. However, it's not the only one: in the desert there are
-                  multiple towns where the player can not only use the obtained resources to upgrade their defenses, but also
-                  talk with NPCs to obtain missions and discover new spots around the map with special rewards.
+                  The gameplay loop is very combat oriented, with enemies spawning all around the map and being the main way for
+                  the player to obtain progression resources. However, it's not the only one, in the desert there are multiple
+                  towns where the player can not only use the obtained resources to upgrade its defenses, but also talk with NPCs
+                  to obtain missions and discover new spots around the map with special rewards.
                 </p>
                 <p>
-                  My involvement in the project was mainly as a combat designer and programmer, although, being a small team,
-                  everyone took part in every aspect of the game. The tasks below are the ones mainly assigned to me:
+                  My involvement in the project was mainly as a combat designer and programmer, although being a small team as
+                  we were, everyone took part in every aspect of the game. Thus the tasks I'll talk about are the ones mainly
+                  assigned to me:
                 </p>
 
                 <h4>Combat system design</h4>
                 <p>
-                  The whole game is designed in a systemic way so that all aspects of the combat interact with each other.
-                  During combat the player must take care of both their own health and the health of their Lizard (the vehicle),
-                  which can be damaged by ships that shoot it from afar or by those that anchor themselves to it (dealing damage
-                  over time). These ships can be destroyed before they reach the giant Lizard with the help of the Lizard's weapon
-                  system and its abilities. Once a ship anchors itself and lets the enemies it carries onto the Lizard, the player
-                  must fight through them and destroy the giant crossbows the ships use to attach themselves to the vehicle.
-                  The core gameplay loop looks like this:
+                  The whole game is designed in a systematic way so that all aspects of the combat interact with each other.
+                  During the combat the player must take care of both its health and the health of its Lizard (The vehicle),
+                  which can be damaged by the ships that shoot it from afar or the ones that anchor themselves (Making it take
+                  damage over time). This ships can be destroyed even before they reach the giant Lizard with the help of the
+                  Lizard weapon system and its abilities. Once the ships anchor themselves letting the enemies they carry on to
+                  the ship, the player must fight through them and destroy the giant crossbows that the ships use to attach
+                  themselves to the vehicle. Thus, the core gameplay loop would look like:
                 </p>
                 <ol>
-                  <li>Wave starts.</li>
-                  <li>Use the Lizard's weapons and abilities to destroy any approaching ships.</li>
-                  <li>Once a ship anchors itself, fight through the enemies that come aboard and wreck the ship.</li>
-                  <li>Unanchor the ship so the Lizard doesn't take more damage than necessary.</li>
-                  <li>Heal the player or the Lizard if necessary.</li>
-                  <li>Start the next combat wave.</li>
+                  <li>Wave starts</li>
+                  <li>Use the Lizard weapons and abilities to destroy any approaching ships</li>
+                  <li>Once a ship anchors itself, fight through the enemies that enter and wreck the ship</li>
+                  <li>Unanchor the ship so that the Lizard doesn't take more damage than necessary</li>
+                  <li>Heal the player or the Lizard if necessary</li>
+                  <li>Start next combat wave</li>
                 </ol>
 
                 <h4>Lizard weapon system programming</h4>
                 <p>
-                  The Lizard's weapons are designed to destroy the ships before they can anchor or damage it from afar. To make
-                  the system as flexible and scalable as possible, we split what makes each weapon unique into separate variables
-                  and mini-systems:
+                  The Lizard weapons are designed to destroy the ships before they can anchor or damage it from afar. In order to
+                  make the system as flexible and scalable as possible, we decided to divide what makes each weapon different and
+                  unique in separate variables and mini-systems:
                 </p>
                 <ul>
-                  <li><strong>Bullet type:</strong> each ammo has its own class, enabling distinct effects when colliding with the ships.</li>
-                  <li><strong>Shooting style:</strong> classic Auto | Semi-Auto splits.</li>
-                  <li><strong>Overheat:</strong> after shooting for a certain amount of time the weapon overheats (shown by an overheat bar).
-                    This hard-caps how much each weapon can be used and helps balance them. We chose it over a traditional ammo
-                    system so the combat felt a bit more arcade.</li>
+                  <li><strong>Bullet type:</strong> This gave us the chance to make the ammo have their own class, enabling them to
+                    have distinct effects when colliding with the ships.</li>
+                  <li><strong>Shooting style:</strong> Classic Auto | Semi-Auto splits.</li>
+                  <li><strong>Overheat:</strong> When the weapon has been shooting for a certain amount of time, it can get
+                    overheated (communicated by an overheat bar). This way we can hard cap how much this weapons can be used and
+                    balance them. We used this system instead of a traditional ammo one so that the combat felt a little bit more
+                    arcade.</li>
                 </ul>
                 <p>
-                  All of these weapon properties are exposed in the editor so the team member configuring them could iterate on
-                  each weapon as fast as possible while getting a feel for its gameplay in combat.
+                  All of this weapon aspects are visible in editor so that the team member that would be configuring them could
+                  have the possibility of iterating the weapon as fast as possible while getting a feel for its gameplay in combat.
                 </p>
 
                 <h4>Lizard ability system</h4>
                 <p>
-                  As part of the Lizard's defense mechanisms, the lizard companion can help against the attacking ships. Abilities
-                  are spread across three distinct spots on the Lizard: the head, the centre of the body and the tail. Each part has
-                  one configurable slot in the Lizard customisation screen (explained below).
+                  As part of the Lizard defense mechanisms, we included the possibility to have the lizard companion help with the
+                  attacking ships. This abilities would be spread around the Lizard in 3 distinct spots: The head, The center of
+                  the body and the tail. Each of the parts would have one configurable slot in the Lizard personalization screen
+                  which I will explain later on.
                 </p>
                 <p>
-                  Each ability is designed for a specific slot, so they can't be switched between slots. We capped it this way not
-                  only to keep the player's builds under control, but also to better integrate the abilities with the Lizard, tying
-                  them to the part of the body they are triggered from and making the game feel more immersive and understandable.
+                  This abilities are designed to work for a specific ability slot, meaning they can't be switched between slots.
+                  We decided to cap it not only so that it would be easier to control the player's builds, but so that we could
+                  better integrate the abilities with the lizard, strongly relating them to the part of the body they are triggered
+                  from. Thus making the game feel more immersive and understandable.
                 </p>
                 <p>
-                  The abilities are triggered by three levers spread across the Lizard's body. This forces the player to move
-                  around the Lizard, reinforcing the feeling of directly commanding the creature and working with it rather than
-                  just pressing an ability button.
+                  The triggers of these abilities are 3 distinct levers spread across the lizard's body. This way we force the
+                  player to move around the lizard, helping get the feeling that he is directly commanding the creature and
+                  working with it rather than pressing an ability button.
                 </p>
 
-                <h4>Lizard customisation system</h4>
+                <h4>Lizard personalization system</h4>
                 <p>
-                  The Lizard the player rides during combat can be configured to their needs in the different towns across the
-                  desert. The configurable parts are:
+                  The lizard that the player rides during the combat can be configured based on their needs in the different
+                  towns across the desert. The available parts to configure are:
                 </p>
                 <ul>
-                  <li><strong>Lizard weapon:</strong> the player chooses one ranged weapon from their arsenal to help against the
-                    approaching bandits. New weapons are unlocked during the playthrough in the different towns.</li>
-                  <li><strong>Lizard abilities:</strong> one ability for each of the Lizard's three slots (head, body and tail).</li>
-                  <li><strong>Anchor walls:</strong> the Lizard has four specific spots where enemies can climb aboard. Each one can
-                    have a wall placed on it to better control the flow of enemies. Walls are destructible and, once broken, must be
-                    bought and replaced again.</li>
+                  <li><strong>Lizard weapon:</strong> The player can choose 1 ranged weapon from its arsenal that help with the
+                    approaching bandits. They can be unlocked during the playthrough in the different towns.</li>
+                  <li><strong>Lizard abilities:</strong> The player can choose one ability for each of the 3 slots the lizard has
+                    (Head, Body and Tail).</li>
+                  <li><strong>Anchor walls:</strong> The Lizard has 4 specific spots from where the enemies can get on the ship.
+                    Each of these spots can have a Wall put on them to better control the flow of enemies that enter the ship.
+                    This walls are destructible and once they are broken, they have to be rebought and replaced.</li>
                 </ul>
                 <p>
-                  After configuring the Lizard and saving the changes, all of the information is stored in a data asset that is
-                  passed from the town instance back to the map instance and finally to the combat instance, where the Lizard is
-                  configured based on it.
+                  After configuring the lizard and saving the changes, all of the information is stored in a data asset that
+                  passes the information through the town instance back to the map instance and finally to the combat instance
+                  where the Lizard is configured based on it.
                 </p>
 
                 <h4>Wave system for the encounters</h4>
                 <p>
-                  As with the weapon system, we wanted the wave system — the one that most tightly controls the pace of combat —
-                  to be very flexible and scalable. Each combat is configured using Unity's ScriptableObject system: a container
-                  that divides the encounter into an array of waves with cooldowns between them. Each wave is in turn a separate
-                  ScriptableObject where the ships and the enemies they carry are configured, making combat creation and
-                  iteration fast and approachable.
+                  Similar to the weapon system we wanted the wave system, which is the one that most tightly controls the pace of
+                  the combat, to be very flexible and scalable. For that, we decided that each combat would be configured by
+                  Unity's Scriptable object system.
+                </p>
+                <p>
+                  They are a vessel that divides each combat in an array of waves with cooldown between them. Simultaneously,
+                  each wave is a separate scriptable object where the ships and the enemies carried by them can be configured.
+                  This way, the combat creation and iteration is made very fast and approachable.
                 </p>
 
                 <h4>Enemy ship system programming</h4>
                 <p>
-                  When designing the enemy ships we wanted the greatest variety possible in the small amount of development time
-                  we had. As with the Lizard's weapons, we made the ships' parent class as configurable as possible in the areas
-                  that distinguish ships from each other:
+                  When designing the Ship Enemies we wanted to get the highest variety as possible in the small amount of time
+                  that we got for the development of the game. With that in mind and similar to the Lizard weapons, we made the
+                  parent class of the ships as configurable as possible in the fronts that would distinguish the ships from each
+                  other:
                 </p>
                 <ul>
-                  <li><strong>Ship type:</strong> defines the general behaviour towards the player's vehicle. We implemented
-                    Fully Ranged (only shoots the Lizard, never anchors), Anchoring (deals no damage until it anchors) and
-                    Explosive (explodes on contact with the Lizard).</li>
-                  <li><strong>Anchor number:</strong> each ship can have any number of anchors in its prefab, referenced in its
-                    anchor list — a key point for enemy variety and difficulty.</li>
-                  <li><strong>Anchor type:</strong> anchors are a separate class, so the team can create new anchor types and use
-                    them on any existing ship, making enemy creation extremely iterative and quick.</li>
+                  <li><strong>Ship type:</strong> This variable would mark the general behaviour of the enemy towards the player's
+                    vehicle. The options we decided to implement were: Fully Ranged (This ship only shoots down the Lizard without
+                    anchoring to it), Anchoring (It doesn't make any damage to the ship until anchoring) and Explosive behaviour
+                    (This ships explode when touching the Lizard).</li>
+                  <li><strong>Anchor number:</strong> Each ship can have any number of anchors put in its prefab later referencing
+                    them to the anchor list, making this a vital point of personalization and difficulty for the enemies.</li>
+                  <li><strong>Anchor type:</strong> The anchors also are a separate class so that the development team can create
+                    any new anchor type and have it on any of the already created ships, making the enemy generation extremely
+                    iterative and quick.</li>
                 </ul>
 
                 <h4>Ship dodging system</h4>
                 <p>
-                  During development we ran into a pathfinding problem as ships approached their anchor locations: sometimes two
-                  ships would go through the same spot on the grid and get stuck, leaving the combat unbeatable. Lacking the
-                  experience to confidently modify the 2D pathfinding plugin we were using, we looked for a different approach.
+                  During the development we encountered a problem with the pathfinding of the ships while approaching their
+                  anchor locations. Sometimes, two would go through the same spot of the grid and get stuck, leaving them in a
+                  spot that would make the combat unbeatable.
                 </p>
                 <p>
-                  I was tasked with developing the fix: an extra collider lets ships detect each other, and when they do, they
-                  decide which one stays still and lets the other pass based on a priority variable, so certain enemies always go
-                  first. This made ship interactions more consistent and understandable for the player (when two ships with the
-                  same priority collide, the choice is random).
+                  Due to a lack of knowledge and experience from the team's side, we didn't have the confidence to tweak the
+                  plugin we got for the 2D pathfinding. Thus, looked for a different approach.
+                </p>
+                <p>
+                  Finally I was tasked with developing the fix which ended up being a system where, we added an extra collision so
+                  that the ships can detect each other. Once they do, they decide which one of them stays still letting the other
+                  one pass based on a priority variable that we added so that certain enemies always go first, making the
+                  interactions between ships more consistent and understandable for the player (In cases where 2 ships with the
+                  same priority collide, they decide randomly).
                 </p>
               </div>
             </div>
