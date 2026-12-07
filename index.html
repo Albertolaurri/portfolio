@@ -203,15 +203,15 @@
       </header>
       <div class="about__body">
         <p class="about__lead">
-          Features aren´t working until they are felt
+          Features aren't working until they are felt
         </p>
         <p>
-          Passionate for everything that makes videogames come to life. I´m at my best when prototyping or discussing a
-		  new feature with the team so that we can develop it into it´s best possible form. 
+          Passionate for everything that makes video games come to life. I'm at my best when prototyping or discussing a
+		  new feature with the team so that we can develop it into its best possible form. 
         </p>
         <p>
-          When making a new implementation I love asking multiple people from different work wnviroments for opinions, as 
-		  I strongly believe that any person´s point of view can spark inspiration for improvements in the game.
+          When making a new implementation I love asking multiple people from different work environments for opinions, as 
+		  I strongly believe that any person's point of view can spark inspiration for improvements in the game.
         </p>
       </div>
       <dl class="about__skills">
@@ -283,7 +283,7 @@
                   <li>Implement new animation systems for gameplay features such as the ranged weapons of the player.</li>
                   <li>Work closely with the programming and design teams to ensure the systems are functioning correctly and responding
                     to gameplay needs.</li>
-                  <li>Make adjustments to existing systems such as the player's bow shooting in order to better encapsulating the
+                  <li>Make adjustments to existing systems such as the player's bow shooting to better encapsulate the
                     team's artistic view.</li>
                 </ul>
 
@@ -299,8 +299,8 @@
                     during gameplay.</li>
                   <li>Make the necessary adjustments to the integrated animations in order for them to work in both gameplay
                     sequences and cinematics.</li>
-                  <li>Work closely with the programming and design team in for any integrations that affect the gameplay after
-                    playing certain sequences.</li>
+                  <li>Work closely with the programming and design team in any integration that affects the gameplay after
+                    playing the sequences.</li>
                 </ul>
               </div>
             </div>
@@ -350,7 +350,7 @@
                 </p>
                 <p>
                   My involvement in the project was mainly as a combat designer and programmer, although being a small team as
-                  we were, everyone took part in every aspect of the game. Thus the tasks I'll talk about are the ones mainly
+                  we were, everyone took part in every aspect of the game. Thus, the tasks I'll talk about are the ones mainly
                   assigned to me:
                 </p>
 
@@ -367,9 +367,9 @@
                 <ol>
                   <li>Wave starts</li>
                   <li>Use the Lizard weapons and abilities to destroy any approaching ships</li>
-                  <li>Once a ship anchors itself, fight through the enemies that enter and wreck the ship</li>
-                  <li>Unanchor the ship so that the Lizard doesn't take more damage than necessary</li>
-                  <li>Heal the player or the Lizard if necessary</li>
+                  <li>Once a ship anchors itself, fight through the enemies that enter the ship</li>
+                  <li>Unanchor the ship so that the Lizard doesn't take more damage</li>
+                  <li>Heal the player or the Lizard if needed</li>
                   <li>Start next combat wave</li>
                 </ol>
 
@@ -382,22 +382,22 @@
                 <ul>
                   <li><strong>Bullet type:</strong> This gave us the chance to make the ammo have their own class, enabling them to
                     have distinct effects when colliding with the ships.</li>
-                  <li><strong>Shooting style:</strong> Classic Auto | Semi-Auto splits.</li>
+                  <li><strong>Shooting style:</strong> Classic Automatic | Semi-Automatic fire options.</li>
                   <li><strong>Overheat:</strong> When the weapon has been shooting for a certain amount of time, it can get
                     overheated (communicated by an overheat bar). This way we can hard cap how much this weapons can be used and
-                    balance them. We used this system instead of a traditional ammo one so that the combat felt a little bit more
+                    balance them. We use this system instead of a traditional ammo one so that the combat feels a little bit more
                     arcade.</li>
                 </ul>
                 <p>
-                  All of this weapon aspects are visible in editor so that the team member that would be configuring them could
-                  have the possibility of iterating the weapon as fast as possible while getting a feel for its gameplay in combat.
+                  All of this weapon aspects are visible in editor so that the team member that configures them can
+                  have the possibility of iterating the weapon as fast as possible while getting a feel for its gameplay.
                 </p>
 
                 <h4>Lizard ability system</h4>
                 <p>
                   As part of the Lizard defense mechanisms, we included the possibility to have the lizard companion help with the
-                  attacking ships. This abilities would be spread around the Lizard in 3 distinct spots: the head, the center of
-                  the body and the tail. Each of the parts would have one configurable slot in the Lizard personalization screen
+                  attacking ships. This abilities are spread across the Lizard in 3 distinct spots: the head, the center of
+                  the body and the tail. Each of the parts have one configurable slot in the Lizard personalization screen
                   which I will explain later on.
                 </p>
                 <p>
@@ -407,9 +407,9 @@
                   from. Thus making the game feel more immersive and understandable.
                 </p>
                 <p>
-                  The triggers of these abilities are 3 distinct levers spread across the lizard's body. This way we force the
+                  The triggers of these abilities are 3 distinct levers spread across the lizard's body. Forcing the
                   player to move around the lizard, helping get the feeling that he is directly commanding the creature and
-                  working with it rather than pressing an ability button.
+                  working with it rather than pressing an ability input.
                 </p>
 
                 <h4>Lizard personalization system</h4>
@@ -428,18 +428,17 @@
                 </ul>
                 <p>
                   After configuring the lizard and saving the changes, all of the information is stored in a data asset that
-                  passes the information through the town instance back to the map instance and finally to the combat instance
-                  where the Lizard is configured based on it.
+                  passes the information from the town instance to the combat instance where the Lizard is configured based on it.
                 </p>
 
                 <h4>Wave system for the encounters</h4>
                 <p>
                   Similar to the weapon system we wanted the wave system, which is the one that most tightly controls the pace of
-                  the combat, to be very flexible and scalable. For that, we decided that each combat would be configured by
+                  the encounters, to be very flexible and scalable. For that, we decided that each combat would be configured by
                   Unity's Scriptable object system.
                 </p>
                 <p>
-                  They are a vessel that divides each combat in an array of waves with cooldown between them. Simultaneously,
+                  The encounter scriptable object divides each combat in an array of waves with cooldown between them. Simultaneously,
                   each wave is a separate scriptable object where the ships and the enemies carried by them can be configured.
                   This way, the combat creation and iteration is made very fast and approachable.
                 </p>
@@ -458,8 +457,8 @@
                     (this ships explode when touching the Lizard).</li>
                   <li><strong>Anchor number:</strong> Each ship can have any number of anchors put in its prefab later referencing
                     them to the anchor list, making this a vital point of personalization and difficulty for the enemies.</li>
-                  <li><strong>Anchor type:</strong> The anchors also are a separate class so that the development team can create
-                    any new anchor type and have it on any of the already created ships, making the enemy generation extremely
+                  <li><strong>Anchor type:</strong> The anchors also are a separate class so that the team can create
+                    any new anchor type and have it on any of the already existing ships, making the enemy generation extremely
                     iterative and quick.</li>
                 </ul>
 
@@ -470,15 +469,10 @@
                   spot that would make the combat unbeatable.
                 </p>
                 <p>
-                  Due to a lack of knowledge and experience from the team's side, we didn't have the confidence to tweak the
-                  plugin we got for the 2D pathfinding. Thus, looked for a different approach.
-                </p>
-                <p>
-                  Finally I was tasked with developing the fix which ended up being a system where, we added an extra collision so
-                  that the ships can detect each other. Once they do, they decide which one of them stays still letting the other
-                  one pass based on a priority variable that we added so that certain enemies always go first, making the
-                  interactions between ships more consistent and understandable for the player (in cases where 2 ships with the
-                  same priority collide, they decide randomly).
+                  I was tasked with developing the fix which ended up being a system where we added an extra collision so
+                  that the ships can detect each other and decide which one would go through while stopping the other one. 
+				  The order in which they advance is based on a priority variable that we added to ensure certain enemies always go first, making the
+                  interactions between ships more consistent (in cases where 2 ships with the same priority collide, they decide randomly).
                 </p>
               </div>
             </div>
@@ -492,7 +486,7 @@
       <header class="section__head">
         <h2>Contact</h2>
       </header>
-      <p class="contact__text">If you are interested in working together, please contact me with:</p>
+      <p class="contact__text">If you are interested in working together, please contact me at:</p>
       <ul class="contact__links">
         <li><a href="mailto:laurridiez@gmail.com">laurridiez@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/in/alberto-laurrieta/" target="_blank" rel="noopener">LinkedIn</a></li>
